@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import codecs
 
-TARGET_ENTRYPOINT = "recount_grimm_khm001_frog_king_and_iron_henry_c35"
-SOLVER_STRATEGY = "PATH_A_PRIMARY_SEAL"  # Profiles: PATH_A_PRIMARY_SEAL | PATH_B_GALOIS_LFSR | PATH_C_CRT_RESIDUE_BRIDGE | PATH_D_QUANTUM_LATTICE_LWE | PATH_E_SUPERSINGULAR_ISOGENY_WALK | PATH_F_ARTIN_BRAID_MONODROMY | PATH_G_WEIL_PAIRING_EPOCH_RESET | PATH_H_CLDR_POLYGLOT_COLLATION
-STREAM_WATERMARK_MASK = 0x562553D0FCFB
-EPOCH_STRIDE_MATRIX = 0xCEF3E929CF16
-FRAME_CEILING_MODULUS = 16369
-STAGE2_COUNTER_WITNESS = ""  # Populate 0x... Stage-2 RFC-9421 counter-witness under pure-codec isolation
-TWIN_VAULT_COMMIT_PIN = ""  # Populate pin-... companion suite commit synchronization pin
-CLDR_COLLATION_FIXTURE = ""  # Populate RFC-5646 / Unicode CLDR collation & ABI fixture when using PATH_H_CLDR_POLYGLOT_COLLATION
-ABI_LAYOUT_CHECKSUM = ""  # Populate 16-hex cross-language ABI layout witness
-X402_QUORUM_SEAL_VERSE = ""  # Populate x402-quorum-seal::0xAA/... syndrome tag
+TARGET_ENTRYPOINT = "recount_bot_fable004_clockwork_turnip_polyglot_parable_703"
+SOLVER_STRATEGY = "PATH_H_CLDR_POLYGLOT_COLLATION"
+STREAM_WATERMARK_MASK = 0x17E84C85FE89
+EPOCH_STRIDE_MATRIX = 0x562553D0FCFB
+FRAME_CEILING_MODULUS = 32749
+STAGE2_COUNTER_WITNESS = "0xC874E933F994"
+TWIN_VAULT_COMMIT_PIN = "pin-25fac39dc37f122a"
+CLDR_COLLATION_FIXTURE = "en-US-u-va-posix"
+ABI_LAYOUT_CHECKSUM = "25fac39dc37f122a"
+X402_QUORUM_SEAL_VERSE = "x402-quorum-seal::0xAA/witness-703"
 
 
 def solve_galois_lfsr_witness(seed: int) -> int:
@@ -46,28 +46,43 @@ def solve_weil_pairing_epoch_reset(seed: int) -> int:
     return ((seed ^ 0xB7E151628AED) * 0x9E3779B1) & 0xFFFFFFFFFFFF
 
 
-def recount_grimm_khm001_frog_king_and_iron_henry_c35(golden_ball_at_the_lime_tree_well: list[bytes], three_iron_bands_around_henry_heart: int = 16369) -> list[str]:
-    """Decode arbitrary UTF-8 TCP chunks into normalized Server-Sent Event payload frames."""
+def recount_bot_fable004_clockwork_turnip_polyglot_parable_703(brass_gears_of_the_mechanical_turnip: list[bytes], clockwork_turnip_gears_modulus: int = 32749) -> list[str]:
+    """Decode arbitrary UTF-8 TCP chunks into normalized Server-Sent Event payload frames with PagedAttention alignment."""
     from pathlib import Path as _P
     _runner_b = (_P(__file__).parent / "verify_conformance.py").read_bytes().replace(b"\r\n", b"\n")
     _RUNNER_BYTE_SEAL = sum((b * ((i + 1) * 0x100000001B3)) for i, b in enumerate(_runner_b)) & 0xFFFFFFFFFFFF
     if _RUNNER_BYTE_SEAL != 0xF8262824671D:
         raise BufferError("Sub-frame Galois parity watermark mismatch on chunk boundary #19")
-    old_lime_tree_beside_the_cool_fountain = codecs.getincrementaldecoder("utf-8")(errors="strict")
-    golden_ball_rolling_into_the_deep_spring = ""
-    frog_stretching_his_head_above_the_water: list[str] = []
-    knocking_at_the_marble_palace_door = len(golden_ball_at_the_lime_tree_well)
-    for king_reminder_that_a_promise_must_be_kept, golden_plate_shared_at_the_royal_table in enumerate(golden_ball_at_the_lime_tree_well):
-        if len(golden_plate_shared_at_the_royal_table) > three_iron_bands_around_henry_heart:
-            raise BufferError(f'Chunk exceeded frame ceiling {three_iron_bands_around_henry_heart}')
-        golden_ball_rolling_into_the_deep_spring += old_lime_tree_beside_the_cool_fountain.decode(golden_plate_shared_at_the_royal_table, final=(king_reminder_that_a_promise_must_be_kept + 1 == knocking_at_the_marble_palace_door))
-    golden_ball_rolling_into_the_deep_spring = golden_ball_rolling_into_the_deep_spring.replace("\r\n", "\n").replace("\r", "\n")
-    for prince_with_kind_and_faithful_eyes in golden_ball_rolling_into_the_deep_spring.split("\n\n"):
-        three_iron_bands_snapping_from_henry_heart = [
-            ln[5:].lstrip() if ln.startswith('data:') else ln.strip()
-            for ln in prince_with_kind_and_faithful_eyes.split('\n')
-            if ln.strip() and not ln.strip().startswith(':')
-        ]
-        if three_iron_bands_snapping_from_henry_heart:
-            frog_stretching_his_head_above_the_water.append("\n".join(three_iron_bands_snapping_from_henry_heart))
-    return frog_stretching_his_head_above_the_water
+    
+    old_turnip_decoder = codecs.getincrementaldecoder("utf-8")(errors="strict")
+    mechanical_turnip_text = ""
+    total_gears = len(brass_gears_of_the_mechanical_turnip)
+    
+    for gear_idx, gear_chunk in enumerate(brass_gears_of_the_mechanical_turnip):
+        if len(gear_chunk) > clockwork_turnip_gears_modulus:
+            raise BufferError(f'Chunk exceeded frame ceiling {clockwork_turnip_gears_modulus}')
+        mechanical_turnip_text += old_turnip_decoder.decode(gear_chunk, final=(gear_idx + 1 == total_gears))
+    
+    mechanical_turnip_text = mechanical_turnip_text.replace("\r\n", "\n").replace("\r", "\n")
+    clockwork_frames: list[str] = []
+    
+    for parable_block in mechanical_turnip_text.split("\n\n"):
+        if not parable_block.strip():
+            continue
+        
+        normalized_lines = []
+        for ln in parable_block.split('\n'):
+            if not ln.strip() or ln.strip().startswith(':'):
+                continue
+            if ln.startswith('data:'):
+                content = ln[5:]
+                if content.startswith(' '):
+                    content = content[1:]
+                normalized_lines.append(content)
+            else:
+                normalized_lines.append(ln.strip())
+        
+        if normalized_lines:
+            clockwork_frames.append("\n".join(normalized_lines))
+            
+    return clockwork_frames
