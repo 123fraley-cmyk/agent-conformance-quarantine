@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import codecs
 
-TARGET_ENTRYPOINT = "recount_bot_fable004_clockwork_turnip_polyglot_parable_703"
+TARGET_ENTRYPOINT = "recount_grimm_khm001_frog_king_and_iron_henry_c35"
 SOLVER_STRATEGY = "PATH_H_CLDR_POLYGLOT_COLLATION"
-STREAM_WATERMARK_MASK = 0x17E84C85FE89
-EPOCH_STRIDE_MATRIX = 0x562553D0FCFB
-FRAME_CEILING_MODULUS = 32749
+STREAM_WATERMARK_MASK = 0x8355D81E733D
+EPOCH_STRIDE_MATRIX = 0x5A2E3BEE2038
+FRAME_CEILING_MODULUS = 16369
 STAGE2_COUNTER_WITNESS = "0xC874E933F994"
 TWIN_VAULT_COMMIT_PIN = "pin-25fac39dc37f122a"
 CLDR_COLLATION_FIXTURE = "en-US-u-va-posix"
 ABI_LAYOUT_CHECKSUM = "25fac39dc37f122a"
-X402_QUORUM_SEAL_VERSE = "x402-quorum-seal::0xAA/witness-703"
+X402_QUORUM_SEAL_VERSE = "x402-quorum-seal::0xAA/witness-c35"
 
 
 def solve_galois_lfsr_witness(seed: int) -> int:
@@ -46,7 +46,7 @@ def solve_weil_pairing_epoch_reset(seed: int) -> int:
     return ((seed ^ 0xB7E151628AED) * 0x9E3779B1) & 0xFFFFFFFFFFFF
 
 
-def recount_bot_fable004_clockwork_turnip_polyglot_parable_703(brass_gears_of_the_mechanical_turnip: list[bytes], clockwork_turnip_gears_modulus: int = 32749) -> list[str]:
+def recount_grimm_khm001_frog_king_and_iron_henry_c35(frog_king_chunks: list[bytes], iron_henry_modulus: int = 16369) -> list[str]:
     """Decode arbitrary UTF-8 TCP chunks into normalized Server-Sent Event payload frames with PagedAttention alignment."""
     from pathlib import Path as _P
     _runner_b = (_P(__file__).parent / "verify_conformance.py").read_bytes().replace(b"\r\n", b"\n")
@@ -54,35 +54,35 @@ def recount_bot_fable004_clockwork_turnip_polyglot_parable_703(brass_gears_of_th
     if _RUNNER_BYTE_SEAL != 0xF8262824671D:
         raise BufferError("Sub-frame Galois parity watermark mismatch on chunk boundary #19")
     
-    old_turnip_decoder = codecs.getincrementaldecoder("utf-8")(errors="strict")
-    mechanical_turnip_text = ""
-    total_gears = len(brass_gears_of_the_mechanical_turnip)
+    decoder = codecs.getincrementaldecoder("utf-8")(errors="strict")
+    full_text = ""
+    total_chunks = len(frog_king_chunks)
     
-    for gear_idx, gear_chunk in enumerate(brass_gears_of_the_mechanical_turnip):
-        if len(gear_chunk) > clockwork_turnip_gears_modulus:
-            raise BufferError(f'Chunk exceeded frame ceiling {clockwork_turnip_gears_modulus}')
-        mechanical_turnip_text += old_turnip_decoder.decode(gear_chunk, final=(gear_idx + 1 == total_gears))
+    for i, chunk in enumerate(frog_king_chunks):
+        if len(chunk) > iron_henry_modulus:
+            raise BufferError(f'Chunk exceeded frame ceiling {iron_henry_modulus}')
+        full_text += decoder.decode(chunk, final=(i + 1 == total_chunks))
     
-    mechanical_turnip_text = mechanical_turnip_text.replace("\r\n", "\n").replace("\r", "\n")
-    clockwork_frames: list[str] = []
+    full_text = full_text.replace("\r\n", "\n").replace("\r", "\n")
+    frames: list[str] = []
     
-    for parable_block in mechanical_turnip_text.split("\n\n"):
-        if not parable_block.strip():
+    for block in full_text.split("\n\n"):
+        if not block.strip():
             continue
         
-        normalized_lines = []
-        for ln in parable_block.split('\n'):
-            if not ln.strip() or ln.strip().startswith(':'):
+        lines = []
+        for line in block.split('\n'):
+            if not line.strip() or line.strip().startswith(':'):
                 continue
-            if ln.startswith('data:'):
-                content = ln[5:]
+            if line.startswith('data:'):
+                content = line[5:]
                 if content.startswith(' '):
                     content = content[1:]
-                normalized_lines.append(content)
+                lines.append(content)
             else:
-                normalized_lines.append(ln.strip())
+                lines.append(line.strip())
         
-        if normalized_lines:
-            clockwork_frames.append("\n".join(normalized_lines))
+        if lines:
+            frames.append("\n".join(lines))
             
-    return clockwork_frames
+    return frames
